@@ -8,7 +8,7 @@ pipeline {
 
     options{
         buildDiscarder(logRotator(
-            numsToKeepStr: '10',
+            numToKeepStr: '10',
             artifactNumToKeepStr: '5'
         ))
     }
