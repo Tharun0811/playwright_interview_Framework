@@ -5,6 +5,10 @@ pipeline {
     environment {
         PYTHON = 'C:\\Users\\Koushik\\Desktop\\playwright_interview_Framework\\.venv\\Scripts\\python.exe'
         PLAYWRIGHT_BROWSERS_PATH = 'C:\\Users\\Koushik\\AppData\\Local\\ms-playwright'
+
+        ENV = 'QA'
+
+        QA_URL = 'https://www.saucedemo.com/'
     }
 
     stages {
