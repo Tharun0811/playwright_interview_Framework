@@ -1,25 +1,45 @@
+
 pipeline {
     agent any
+
+    environment {
+        PYTHON = 'C:\\Users\\Koushik\\Desktop\\playwright_interview_Framework\\.venv\\Scripts\\python.exe'
+        PLAYWRIGHT_BROWSERS_PATH = 'C:\\Users\\Koushik\\AppData\\Local\\ms-playwright'
+    }
 
     stages {
 
         stage('Checkout') {
             steps {
-                echo 'Checking out Playwright project'
+                checkout scm
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                echo 'Installing Python dependencies'
+                bat '"%PYTHON%" -m pip install -r requirements.txt'
+                bat '"%PYTHON%" -m playwright install'
             }
         }
 
         stage('Run Tests') {
             steps {
-                echo 'Executing Playwright tests'
+                bat 'if not exist reports mkdir reports'
+                bat '"%PYTHON%" -m pytest'
             }
         }
+    }
 
+    post {
+        always {
+            publishHTML(target: [
+                reportName: 'Playwright HTML Report',
+                reportDir: 'reports',
+                reportFiles: 'login_report.html',
+                keepAll: true,
+                alwaysLinkToLastBuild: true,
+                allowMissing: true
+            ])
+        }
     }
 }
