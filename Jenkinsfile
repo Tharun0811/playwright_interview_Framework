@@ -2,6 +2,10 @@
 pipeline {
     agent any
 
+    triggers{
+        cron('H 2 * * *')
+    }
+
     options{
         buildDiscarder(logRotator(
             numsToKeepStr: '10',
