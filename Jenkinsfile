@@ -2,6 +2,13 @@
 pipeline {
     agent any
 
+    options{
+        buildDiscarder(logRotator(
+            numsToKeepStr: '10',
+            artifactNumToKeepStr: '5'
+        ))
+    }
+
     environment {
         PYTHON = 'C:\\Users\\Koushik\\Desktop\\playwright_interview_Framework\\.venv\\Scripts\\python.exe'
         PLAYWRIGHT_BROWSERS_PATH = 'C:\\Users\\Koushik\\AppData\\Local\\ms-playwright'
