@@ -17,7 +17,7 @@ def base_url():
 def browser(request):
     with sync_playwright() as p :
         browser_type = getattr(p,request.param)
-        browser = browser_type.launch(headless=False)
+        browser = browser_type.launch()
         yield browser
         browser.close()
 

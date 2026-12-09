@@ -8,6 +8,6 @@ class ProductPage:
         product = self.product.filter(has_text = "Sauce Labs Backpack")
         add_to_cart = product.get_by_role("button", name = "Add to cart")
         add_to_cart.click()
-        expect(product.get_by_role("Sauce Labs Backpack")).to_be_visible()
+        expect(product.get_by_role("button", name="Remove")).to_be_visible()
 
     
